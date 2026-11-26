@@ -18,7 +18,9 @@ brain_node:
     game:
       number_of_players: 3
     RLVisionKick:
-      enableAutoVisualKick: true
+      # off: on Z01 the brain's kick model name is t4_kicking (T4, wrong body) and
+      # switching to it mid-run drops the robot. The trained Z01 model kicks itself.
+      enableAutoVisualKick: false
       autoVisualKickEnableDistMin: 0.4
       autoVisualKickEnableDistMax: 1.0
     # 由 CLI 在渲染时替换为 match 主机 IP；同机为 127.0.0.1。
