@@ -1,0 +1,15 @@
+# 1 vs 3 for the Z01 dribble policy: robot_01 (team A, our policy, no brain) vs robot_04-06 (team B, vendor walk + brain).
+# Use it with:  cp roster.z01_1v3.yaml roster.local.yaml
+# robot_01 has brain_host: none so no brain starts for it (the brain's walk intent would switch the model back).
+match:
+  team_a_id: 29
+  team_b_id: 30
+  players_per_team: 3
+
+robots:
+  - {name: robot_01, team: A, player_id: 1, role: striker,     enabled: true,  control_host: sim-host, brain_host: none}   # robot_01: our policy, no brain
+  - {name: robot_02, team: A, player_id: 2, role: striker,     enabled: false, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_03, team: A, player_id: 3, role: striker,     enabled: false, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_04, team: B, player_id: 1, role: goal_keeper, enabled: true, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_05, team: B, player_id: 2, role: striker,     enabled: true,  control_host: sim-host, brain_host: sim-host}
+  - {name: robot_06, team: B, player_id: 3, role: striker,     enabled: true,  control_host: sim-host, brain_host: sim-host}
