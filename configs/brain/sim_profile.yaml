@@ -7,6 +7,8 @@ brain_node:
       enable_ball: true
       ball_timeout_sec: 1.0
     zl_io:
+      # the trained RL policy commands the head itself; keep the brain out of it
+      head_control_enable: false
       # 仿真由 robocup_sim_bridge 发布逐机 perception/target_* 与 perception/ball，
       # 关闭 brain 内的全局话题版本，避免六机互相覆盖。
       kick_targets_enable: false
