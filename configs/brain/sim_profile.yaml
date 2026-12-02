@@ -18,10 +18,24 @@ brain_node:
     game:
       number_of_players: 3
     RLVisionKick:
-      # off: on Z01 the brain's kick model name is t4_kicking (T4, wrong body) and
-      # switching to it mid-run drops the robot. The trained Z01 model kicks itself.
+      # off: the vendor visual-kick hand-over (mode rl + t4_kicking from the BT) dropped the
+      # robot mid-run. robot_01 kicks through rl_attacker below instead.
       enableAutoVisualKick: false
       autoVisualKickEnableDistMin: 0.4
       autoVisualKickEnableDistMax: 1.0
+    # RL attacker (brain src/rl_attacker.cpp): the listed robots, while striker in open play,
+    # run the RL dribble model and switch to the RL kick model near the opponent goal.
+    # Their control stack must use the walk model as default (ZL_POLICY_ROBOTS=none).
+    rl_attacker:
+      enable: true
+      robots: "robot_01"
+      dribble_model: "z01_dribble"
+      walk_model: "z01_pa_walk"
+      kick_model: "t4_kicking"
+      kick_goal_dist: 3.0       # ball to opponent goal centre (m); penalty area is 3 m deep
+      kick_ball_range: 0.8      # ball to robot (m)
+      kick_ball_angle: 0.6      # ball bearing from the robot's heading (rad)
+      kick_timeout_sec: 8.0
+      kick_cooldown_sec: 2.0
     # 由 CLI 在渲染时替换为 match 主机 IP；同机为 127.0.0.1。
     game_control_ip: "127.0.0.1"

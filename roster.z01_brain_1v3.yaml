@@ -1,0 +1,15 @@
+# 1 vs 3 with the brain on robot_01: team A robot_01 (vendor walk + brain, RL attacker: z01_dribble in open play, RL kick near goal) vs robot_04-06 (team B, vendor walk + brain).
+# Use it with:  ../restart_3v1_brain.sh (passes --roster roster.z01_brain_1v3.yaml to every role)
+# Start the control role with ZL_POLICY_ROBOTS=none so robot_01 keeps the walk model as its default (restart_3v1_brain.sh).
+match:
+  team_a_id: 29
+  team_b_id: 30
+  players_per_team: 3
+
+robots:
+  - {name: robot_01, team: A, player_id: 1, role: striker,     enabled: true,  control_host: sim-host, brain_host: sim-host}   # robot_01: brain + RL attacker (dribble, kick near goal)
+  - {name: robot_02, team: A, player_id: 2, role: striker,     enabled: false, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_03, team: A, player_id: 3, role: striker,     enabled: false, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_04, team: B, player_id: 1, role: goal_keeper, enabled: true, control_host: sim-host, brain_host: sim-host}
+  - {name: robot_05, team: B, player_id: 2, role: striker,     enabled: true,  control_host: sim-host, brain_host: sim-host}
+  - {name: robot_06, team: B, player_id: 3, role: striker,     enabled: true,  control_host: sim-host, brain_host: sim-host}
